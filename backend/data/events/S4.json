@@ -1,0 +1,28 @@
+{
+  "type": "rush_order",
+  "arrival": 720,
+  "order": {
+    "id": "ORD-RUSH",
+    "product": "Emergency Steel Flange",
+    "due_time": 2400,
+    "priority": 1,
+    "late_penalty_per_hour": 5000,
+    "material_requirements": [
+      {"material_id": "MAT-STEEL", "quantity": 4}
+    ],
+    "operations": [
+      {
+        "id": "OP-RUSH-A",
+        "required_capability": "CNC",
+        "required_skill": "CNC",
+        "duration": 120
+      },
+      {
+        "id": "OP-RUSH-B",
+        "required_capability": "WELD",
+        "required_skill": "WELD",
+        "duration": 90
+      }
+    ]
+  }
+}

@@ -1,0 +1,361 @@
+{
+  "machines": [
+    {"id": "M1", "name": "CNC Mill Alpha",    "capabilities": ["CNC",   "WELD"]},
+    {"id": "M2", "name": "CNC Mill Beta",     "capabilities": ["CNC",   "GRIND"]},
+    {"id": "M3", "name": "Welding Station",   "capabilities": ["WELD",  "PAINT"]},
+    {"id": "M4", "name": "Grinder/Painter",   "capabilities": ["GRIND", "PAINT"]}
+  ],
+  "workers": [
+    {
+      "id": "W1", "name": "Arjun Sharma",
+      "skills": ["CNC", "WELD"],
+      "available_days": [1, 2, 3, 4, 5],
+      "overtime_rate": 300,
+      "max_overtime_per_day": 120
+    },
+    {
+      "id": "W2", "name": "Priya Nair",
+      "skills": ["CNC", "GRIND"],
+      "available_days": [1, 2, 3, 4, 5],
+      "overtime_rate": 280,
+      "max_overtime_per_day": 120
+    },
+    {
+      "id": "W3", "name": "Ravi Menon",
+      "skills": ["WELD", "PAINT"],
+      "available_days": [1, 2, 3, 4, 5],
+      "overtime_rate": 260,
+      "max_overtime_per_day": 120
+    },
+    {
+      "id": "W4", "name": "Sunita Gupta",
+      "skills": ["GRIND", "PAINT"],
+      "available_days": [1, 2, 3, 4, 5],
+      "overtime_rate": 270,
+      "max_overtime_per_day": 120
+    },
+    {
+      "id": "W5", "name": "Deepak Joshi",
+      "skills": ["CNC", "WELD"],
+      "available_days": [2, 3, 4, 5],
+      "overtime_rate": 310,
+      "max_overtime_per_day": 120
+    },
+    {
+      "id": "W6", "name": "Kavitha Reddy",
+      "skills": ["GRIND", "PAINT"],
+      "available_days": [1, 3, 4, 5],
+      "overtime_rate": 290,
+      "max_overtime_per_day": 120
+    }
+  ],
+  "materials": [
+    {
+      "id": "MAT-STEEL",
+      "name": "Steel Plate",
+      "unit": "sheets",
+      "initial_stock": 20,
+      "deliveries": [
+        {"arrival": 2880, "quantity": 15}
+      ]
+    },
+    {
+      "id": "MAT-ALUM",
+      "name": "Aluminium Rod",
+      "unit": "rods",
+      "initial_stock": 30,
+      "deliveries": [
+        {"arrival": 1440, "quantity": 20},
+        {"arrival": 4320, "quantity": 10}
+      ]
+    },
+    {
+      "id": "MAT-COAT",
+      "name": "Coating Agent",
+      "unit": "litres",
+      "initial_stock": 50,
+      "deliveries": [
+        {"arrival": 2880, "quantity": 30}
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-01",
+      "product": "Steel Bracket",
+      "due_time": 960,
+      "priority": 1,
+      "late_penalty_per_hour": 5000,
+      "material_requirements": [
+        {"material_id": "MAT-STEEL", "quantity": 3}
+      ],
+      "operations": [
+        {
+          "id": "OP-01-A",
+          "required_capability": "CNC",
+          "required_skill": "CNC",
+          "duration": 180
+        },
+        {
+          "id": "OP-01-B",
+          "required_capability": "WELD",
+          "required_skill": "WELD",
+          "duration": 150
+        }
+      ]
+    },
+    {
+      "id": "ORD-02",
+      "product": "Aluminium Frame",
+      "due_time": 1440,
+      "priority": 1,
+      "late_penalty_per_hour": 4500,
+      "material_requirements": [
+        {"material_id": "MAT-ALUM", "quantity": 5}
+      ],
+      "operations": [
+        {
+          "id": "OP-02-A",
+          "required_capability": "CNC",
+          "required_skill": "CNC",
+          "duration": 180
+        },
+        {
+          "id": "OP-02-B",
+          "required_capability": "GRIND",
+          "required_skill": "GRIND",
+          "duration": 150
+        }
+      ]
+    },
+    {
+      "id": "ORD-03",
+      "product": "Welded Chassis",
+      "due_time": 1440,
+      "priority": 2,
+      "late_penalty_per_hour": 3000,
+      "material_requirements": [
+        {"material_id": "MAT-STEEL", "quantity": 4}
+      ],
+      "operations": [
+        {
+          "id": "OP-03-A",
+          "required_capability": "WELD",
+          "required_skill": "WELD",
+          "duration": 180
+        },
+        {
+          "id": "OP-03-B",
+          "required_capability": "PAINT",
+          "required_skill": "PAINT",
+          "duration": 180
+        }
+      ]
+    },
+    {
+      "id": "ORD-04",
+      "product": "Painted Panel",
+      "due_time": 2400,
+      "priority": 1,
+      "late_penalty_per_hour": 2500,
+      "material_requirements": [
+        {"material_id": "MAT-COAT", "quantity": 8}
+      ],
+      "operations": [
+        {
+          "id": "OP-04-A",
+          "required_capability": "GRIND",
+          "required_skill": "GRIND",
+          "duration": 180
+        },
+        {
+          "id": "OP-04-B",
+          "required_capability": "PAINT",
+          "required_skill": "PAINT",
+          "duration": 150
+        },
+        {
+          "id": "OP-04-C",
+          "required_capability": "CNC",
+          "required_skill": "CNC",
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "id": "ORD-05",
+      "product": "CNC Rod Assembly",
+      "due_time": 2400,
+      "priority": 2,
+      "late_penalty_per_hour": 1500,
+      "material_requirements": [
+        {"material_id": "MAT-ALUM", "quantity": 8}
+      ],
+      "operations": [
+        {
+          "id": "OP-05-A",
+          "required_capability": "CNC",
+          "required_skill": "CNC",
+          "duration": 240
+        },
+        {
+          "id": "OP-05-B",
+          "required_capability": "WELD",
+          "required_skill": "WELD",
+          "duration": 180
+        }
+      ]
+    },
+    {
+      "id": "ORD-06",
+      "product": "Ground Steel Shaft",
+      "due_time": 2880,
+      "priority": 2,
+      "late_penalty_per_hour": 2000,
+      "material_requirements": [
+        {"material_id": "MAT-STEEL", "quantity": 5}
+      ],
+      "operations": [
+        {
+          "id": "OP-06-A",
+          "required_capability": "GRIND",
+          "required_skill": "GRIND",
+          "duration": 180
+        },
+        {
+          "id": "OP-06-B",
+          "required_capability": "CNC",
+          "required_skill": "CNC",
+          "duration": 150
+        },
+        {
+          "id": "OP-06-C",
+          "required_capability": "WELD",
+          "required_skill": "WELD",
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "id": "ORD-07",
+      "product": "Welded Tank",
+      "due_time": 3840,
+      "priority": 3,
+      "late_penalty_per_hour": 6000,
+      "material_requirements": [
+        {"material_id": "MAT-STEEL", "quantity": 6}
+      ],
+      "operations": [
+        {
+          "id": "OP-07-A",
+          "required_capability": "PAINT",
+          "required_skill": "PAINT",
+          "duration": 180
+        },
+        {
+          "id": "OP-07-B",
+          "required_capability": "GRIND",
+          "required_skill": "GRIND",
+          "duration": 150
+        },
+        {
+          "id": "OP-07-C",
+          "required_capability": "WELD",
+          "required_skill": "WELD",
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "id": "ORD-08",
+      "product": "Coated Aluminium Shell",
+      "due_time": 3840,
+      "priority": 1,
+      "late_penalty_per_hour": 2000,
+      "material_requirements": [
+        {"material_id": "MAT-ALUM", "quantity": 10},
+        {"material_id": "MAT-COAT", "quantity": 12}
+      ],
+      "operations": [
+        {
+          "id": "OP-08-A",
+          "required_capability": "CNC",
+          "required_skill": "CNC",
+          "duration": 180
+        },
+        {
+          "id": "OP-08-B",
+          "required_capability": "WELD",
+          "required_skill": "WELD",
+          "duration": 150
+        },
+        {
+          "id": "OP-08-C",
+          "required_capability": "PAINT",
+          "required_skill": "PAINT",
+          "duration": 150
+        }
+      ]
+    },
+    {
+      "id": "ORD-09",
+      "product": "Welded Frame Assembly",
+      "due_time": 4320,
+      "priority": 2,
+      "late_penalty_per_hour": 1000,
+      "material_requirements": [
+        {"material_id": "MAT-STEEL", "quantity": 2}
+      ],
+      "operations": [
+        {
+          "id": "OP-09-A",
+          "required_capability": "GRIND",
+          "required_skill": "GRIND",
+          "duration": 180
+        },
+        {
+          "id": "OP-09-B",
+          "required_capability": "PAINT",
+          "required_skill": "PAINT",
+          "duration": 180
+        },
+        {
+          "id": "OP-09-C",
+          "required_capability": "CNC",
+          "required_skill": "CNC",
+          "duration": 120
+        }
+      ]
+    },
+    {
+      "id": "ORD-10",
+      "product": "Ground Plate Set",
+      "due_time": 4320,
+      "priority": 3,
+      "late_penalty_per_hour": 800,
+      "material_requirements": [
+        {"material_id": "MAT-COAT", "quantity": 10}
+      ],
+      "operations": [
+        {
+          "id": "OP-10-A",
+          "required_capability": "WELD",
+          "required_skill": "WELD",
+          "duration": 150
+        },
+        {
+          "id": "OP-10-B",
+          "required_capability": "GRIND",
+          "required_skill": "GRIND",
+          "duration": 150
+        },
+        {
+          "id": "OP-10-C",
+          "required_capability": "PAINT",
+          "required_skill": "PAINT",
+          "duration": 150
+        }
+      ]
+    }
+  ]
+}

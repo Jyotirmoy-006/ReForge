@@ -1,0 +1,365 @@
+:root {
+  --steel-void: #0e0f11;
+  --steel-dark: #17191c;
+  --steel-plate: #25282d;
+  --steel-mid: #383c44;
+  --steel-light: #59606b;
+  --steel-shine: #a4aab5;
+
+  --bronze-dark: #633b18;
+  --bronze-mid: #b57434;
+  --bronze-bright: #dc9e52;
+  --bronze-glow: #f5cd88;
+
+  --rust-deep: #3b1509;
+  --rust-mid: #7d2c12;
+  --rust-bright: #ba461e;
+  --rust-ember: #e36d2d;
+
+  --text-primary: #f5ede2;
+  --text-muted: #ccc0b2;
+  --text-dim: #92897c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.45;
+  font-family: "Segoe UI", "Trebuchet MS", system-ui, sans-serif;
+  background-color: var(--steel-void);
+  /* Real brushed steel plate workbench background + forge vignette & subtle rust */
+  background-image:
+    radial-gradient(ellipse at 14% 12%, rgba(125, 44, 18, 0.22) 0%, transparent 46%),
+    radial-gradient(ellipse at 86% 88%, rgba(181, 116, 52, 0.16) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(12, 13, 16, 0.78) 0%, rgba(18, 19, 23, 0.70) 50%, rgba(10, 11, 13, 0.86) 100%),
+    url('/textures/steel.png');
+  background-size: cover, cover, cover, cover;
+  background-attachment: fixed;
+  background-position: center;
+  overflow-x: hidden;
+}
+
+.mono {
+  font-family: "Cascadia Mono", "Consolas", "Courier New", monospace;
+}
+
+/* ---------- 3D Machined Steel Plate with Real Steel Texture & Rust Patina ---------- */
+.steel-card {
+  position: relative;
+  border-radius: 10px;
+  padding: 26px 30px;
+  background-color: #1f2227;
+  background-image:
+    /* Oxidized rust patina near corners */
+    radial-gradient(circle at 4% 6%, rgba(138, 48, 18, 0.32) 0%, transparent 28%),
+    radial-gradient(circle at 96% 94%, rgba(125, 44, 18, 0.28) 0%, transparent 30%),
+    radial-gradient(circle at 92% 8%, rgba(181, 116, 52, 0.14) 0%, transparent 24%),
+    /* Directional 3D lighting gradient over real brushed steel */
+    linear-gradient(155deg, rgba(44, 48, 55, 0.72) 0%, rgba(24, 26, 30, 0.84) 55%, rgba(14, 15, 18, 0.92) 100%),
+    url('/textures/steel.png');
+  background-size: cover;
+  background-position: center;
+  border: 1.5px solid #5e472f;
+  /* Deep 3D machined bevel + heavy workbench cast shadow */
+  box-shadow:
+    inset 0 1.5px 0 rgba(245, 205, 136, 0.28),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.08),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.82),
+    inset -2px 0 5px rgba(0, 0, 0, 0.65),
+    0 22px 44px rgba(0, 0, 0, 0.82),
+    0 8px 16px rgba(0, 0, 0, 0.62);
+  transition: box-shadow 0.26s ease,
+              border-color 0.26s ease;
+}
+
+.steel-card:hover {
+  border-color: var(--bronze-mid);
+  box-shadow:
+    inset 0 1.5px 0 rgba(245, 205, 136, 0.45),
+    inset 1.5px 0 0 rgba(255, 255, 255, 0.12),
+    inset 0 -3px 7px rgba(0, 0, 0, 0.85),
+    0 30px 54px rgba(0, 0, 0, 0.88),
+    0 10px 20px rgba(0, 0, 0, 0.7),
+    0 0 24px rgba(220, 158, 82, 0.20);
+}
+
+.steel-card-active {
+  border-color: var(--bronze-bright);
+  box-shadow:
+    inset 0 1.5px 0 rgba(245, 205, 136, 0.62),
+    inset 0 0 24px rgba(220, 158, 82, 0.16),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.85),
+    0 26px 48px rgba(0, 0, 0, 0.88),
+    0 0 28px rgba(220, 158, 82, 0.28);
+}
+
+/* Brushed Bronze + Rust inlaid seam bar */
+.rust-seam {
+  height: 3px;
+  width: 100%;
+  margin: 12px 0 16px;
+  border-radius: 2px;
+  background-image:
+    linear-gradient(90deg, rgba(125, 44, 18, 0.85) 0%, rgba(220, 158, 82, 0.9) 50%, rgba(125, 44, 18, 0.85) 100%),
+    url('/textures/bronze.jpg');
+  background-size: cover;
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.7),
+    0 1px 0 rgba(255, 232, 195, 0.14);
+}
+
+/* ---------- Realistic 3D Countersunk Machined Corner Screws ---------- */
+.screw {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  /* Domed brushed-bronze/steel head with specular highlight */
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 245, 224, 0.92) 0%, rgba(228, 178, 108, 0.78) 24%, rgba(138, 86, 36, 0.92) 60%, rgba(44, 25, 9, 0.98) 100%);
+  border: 1px solid #201206;
+  /* Countersunk dark recess ring + cast shadow */
+  box-shadow:
+    0 0 0 2px rgba(10, 11, 13, 0.92),
+    0 0 0 3px rgba(245, 205, 136, 0.14),
+    inset 0 1.5px 2px rgba(255, 245, 225, 0.65),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.85),
+    0 3px 6px rgba(0, 0, 0, 0.92);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Phillips cross recess (vertical + horizontal recessed grooves with specular lip) */
+.screw::before,
+.screw::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: linear-gradient(180deg, #0d0703 0%, #261508 100%);
+  border-radius: 1px;
+  box-shadow: 0 0.75px 0 rgba(255, 228, 180, 0.32);
+}
+
+.screw::before {
+  width: 9px;
+  height: 2.2px;
+  transform: translate(-50%, -50%) rotate(-28deg);
+}
+
+.screw::after {
+  width: 2.2px;
+  height: 9px;
+  transform: translate(-50%, -50%) rotate(-28deg);
+}
+
+.screw-tl { top: 9px; left: 9px; }
+.screw-tr { top: 9px; right: 9px; }
+.screw-bl { bottom: 9px; left: 9px; }
+.screw-br { bottom: 9px; right: 9px; }
+.screw-tr::before, .screw-tr::after { transform: translate(-50%, -50%) rotate(38deg); }
+.screw-bl::before, .screw-bl::after { transform: translate(-50%, -50%) rotate(14deg); }
+.screw-br::before, .screw-br::after { transform: translate(-50%, -50%) rotate(-62deg); }
+
+/* ---------- 3D Tactile Buttons Using Real Bronze & Steel Textures ---------- */
+.btn-bronze {
+  cursor: pointer;
+  border: 1px solid #f0c67f;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #160c04;
+  text-shadow: 0 1px 0 rgba(255, 235, 195, 0.45);
+  background-color: #c9863d;
+  background-image:
+    linear-gradient(180deg, rgba(248, 210, 148, 0.55) 0%, rgba(196, 126, 54, 0.45) 52%, rgba(118, 66, 22, 0.78) 100%),
+    url('/textures/bronze.jpg');
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 248, 230, 0.75),
+    inset 0 -1.5px 0 rgba(80, 42, 10, 0.65),
+    0 5px 0 #47270b,
+    0 10px 18px rgba(0, 0, 0, 0.72);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.btn-bronze:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 248, 230, 0.85),
+    0 7px 0 #47270b,
+    0 14px 24px rgba(220, 158, 82, 0.30);
+}
+
+.btn-bronze:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.45),
+    0 2px 0 #47270b,
+    0 4px 8px rgba(0, 0, 0, 0.7);
+}
+
+.btn-bronze:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-steel {
+  cursor: pointer;
+  border: 1px solid #636975;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-size: 12px;
+  color: var(--text-primary);
+  background-color: #282b31;
+  background-image:
+    linear-gradient(180deg, rgba(68, 73, 82, 0.72) 0%, rgba(36, 39, 45, 0.84) 60%, rgba(22, 24, 28, 0.92) 100%),
+    url('/textures/steel.png');
+  background-size: cover;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 0 #0e0f12,
+    0 8px 14px rgba(0, 0, 0, 0.65);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-steel:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--bronze-mid);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 205, 136, 0.28),
+    0 6px 0 #0e0f12,
+    0 12px 20px rgba(0, 0, 0, 0.75);
+}
+
+.btn-steel:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 3px rgba(0, 0, 0, 0.5),
+    0 2px 0 #0e0f12;
+}
+
+.btn-rust {
+  cursor: pointer;
+  border: 1px solid #df723f;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff3e8;
+  background: linear-gradient(180deg, #cf5627 0%, #923212 58%, #5c1b07 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 160, 0.4),
+    0 4px 0 #360f04,
+    0 8px 16px rgba(0, 0, 0, 0.7);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-rust:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 160, 0.5),
+    0 6px 0 #360f04,
+    0 14px 22px rgba(209, 85, 36, 0.34);
+}
+
+/* Badges (Bronze / Steel / Rust only - zero blue/green/purple) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.badge-bronze {
+  background: rgba(220, 158, 82, 0.22);
+  border: 1px solid var(--bronze-mid);
+  color: var(--bronze-glow);
+}
+
+.badge-rust {
+  background: rgba(186, 70, 30, 0.28);
+  border: 1px solid var(--rust-bright);
+  color: #ffc2a3;
+}
+
+.badge-steel {
+  background: rgba(164, 170, 181, 0.18);
+  border: 1px solid var(--steel-shine);
+  color: var(--text-primary);
+}
+
+/* Inputs */
+.forge-input {
+  height: 36px;
+  background: #111215;
+  color: var(--text-primary);
+  border: 1px solid #574430;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 13px;
+  outline: none;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.forge-input:focus {
+  border-color: var(--bronze-bright);
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.8), 0 0 10px rgba(220, 158, 82, 0.28);
+}
+
+/* Layout helpers */
+.container {
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 24px 28px 56px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.grid-pareto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+@media (max-width: 1080px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .grid-4 { grid-template-columns: 1fr; }
+}
