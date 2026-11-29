@@ -1,5 +1,7 @@
 # ReForge
 
+**Live Demo:** https://reforge-taupe.vercel.app · **Repository:** https://github.com/Jyotirmoy-006/ReForge
+
 ReForge is a local prototype for factory disruption recovery and human-in-the-loop schedule approval. When a machine breakdown or rush order disrupts a 5-day shop-floor schedule, ReForge generates candidate recovery schedules, validates every candidate with a deterministic code checker, compares trade-offs, and lets a human operator preview and approve a plan before committing it to the active schedule.
 
 ## Problem
@@ -170,5 +172,5 @@ npm run lint
 - The constraint checker validates only the coded rules in `checker.py` and `repair.py`.
 - LLM-generated directives, coordinator choices, and incident intake drafts can be wrong or incomplete; every schedule is checked in code and requires human review and approval.
 - Persistent database storage, multi-user sessions, and automated rush-order intake parsing are not built.
-#   R e F o r g e  
- 
+
+**Live Demo:** https://reforge-taupe.vercel.app · **Repository:** https://github.com/Jyotirmoy-006/ReForge
