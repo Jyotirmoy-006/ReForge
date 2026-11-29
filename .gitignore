@@ -12,9 +12,9 @@ __pycache__/
 *.egg-info/
 runs/
 *runs_backup*/
+demo/
 *_bundle.txt
 *_replay.txt
 *_results.txt
 *holdout*.json
-demo/output/
 *.log
