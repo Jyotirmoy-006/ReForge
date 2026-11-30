@@ -50,7 +50,7 @@ from reforge.scheduler import schedule_factory
 BASE_DIR = Path(__file__).resolve().parent.parent
 FACTORY_PATH = BASE_DIR / "data" / "factory.json"
 EVENTS_DIR = BASE_DIR / "data" / "events"
-RUNS_DIR = BASE_DIR / "runs"
+RUNS_DIR = Path("/tmp/reforge_runs") if os.environ.get("VERCEL") else BASE_DIR / "runs"
 
 
 class DisruptRequest(BaseModel):
